@@ -11,16 +11,6 @@
         "bundle_name": "Cartoons"
     },
     {
-        "name": "pack_custom",
-        "price": 150,
-        "type": "custom",
-        "cards": [
-            "Ice King",
-            "Cake",
-            "Princess Bubblegum"
-        ]
-    },
-    {
         "name": "The Enchiridion",
         "price": 550,
         "type": "collection",
