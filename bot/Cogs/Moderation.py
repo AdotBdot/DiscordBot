@@ -261,6 +261,22 @@ class Moderation(commands.Cog):
         # UI
         await interaction.response.send_message(f"Set voice category to {category.name}")
 
+    @set.command(name="welcome_channel", description="Sets channel for user join/leave messages.")
+    @admin_only()
+    async def set_welcome_channel(self, interaction: discord.Interaction, channel: discord.TextChannel):
+        self.datadriver.set_welcome_channel(channel.id)
+
+        # UI
+        await interaction.response.send_message(f"Set welcome channel to {channel.name}")
+
+    @set.command(name="logs_channel", description="Sets logging channel.")
+    @admin_only()
+    async def set_logs_channel(self, interaction: discord.Interaction, channel: discord.TextChannel):
+        self.datadriver.set_logs_channel(channel.id)
+
+        # UI
+        await interaction.response.send_message(f"Set logging channel to {channel.name}")
+
 # Setup Cog
 async def setup(bot):
     await bot.add_cog(Moderation(bot, bot.datadriver))

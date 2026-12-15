@@ -50,7 +50,9 @@ class DataDriver:
             "admin_role": None,
             "prefix": '>',
             "create_channel_id": None,
-            "voice_category_id": None
+            "voice_category_id": None,
+            "welcome_channel_id": None,
+            "logs_channel_id": None
         }
 
         self.dirty_users: set[int] = set()
@@ -234,6 +236,18 @@ class DataDriver:
     def set_create_channel(self, id: int):
         self.config["create_channel_id"] = id
         self.logger.info(f"Set create channel to: {id}")
+
+        self.save_config()
+
+    def set_welcome_channel(self, id: int):
+        self.config["welcome_channel_id"] = id
+        self.logger.info(f"Set welcome channel to: {id}")
+
+        self.save_config()
+
+    def set_logs_channel(self, id: int):
+        self.config["logs_channel_id"] = id
+        self.logger.info(f"Set logs channel to: {id}")
 
         self.save_config()
 
