@@ -1,7 +1,7 @@
 import discord
 
 class SimpleView(discord.ui.LayoutView):
-    def __init__(self, author_id: int,  content: discord.ui.Container, header: str|None=None, thumbnail: str|None=None):
+    def __init__(self, author_id: int|None,  content: discord.ui.Container, header: str|None=None, thumbnail: str|None=None):
         super().__init__()
         
         self.author_id = author_id
